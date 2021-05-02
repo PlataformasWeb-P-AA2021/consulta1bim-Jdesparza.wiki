@@ -203,7 +203,7 @@ También Cypher tiene la cualidad de permitirte definir constraints:
 
 Cypher también puede ser usado para definir índices con la cualidad de agilizar consultas:
 
-* ** Simples**: Sólo una propiedad es parte del índice. 
+* **Simples**: Sólo una propiedad es parte del índice. 
 
 <p align="center"> 
     <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_19.png">
@@ -215,3 +215,20 @@ Cypher también puede ser usado para definir índices con la cualidad de agiliza
     <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_20.png">
 </p>
 
+## Ventajas y desventajas de Neo4j
+
+* Ventajas:
+  
+  * Modelo muy natural para representar datos conectados.
+
+  * Implementa consultas referidas a la estructura en grafo, gracias al uso de algoritmos basados en grafos.
+
+  * Es altamente disponible (HA) y tolerante a la partición (AP), lo que puede hacer que devuelva datos fuera de sync.
+
+* Desventajas:
+
+  * El modelo de datos no está estandarizado.
+
+  * Falta de herramientas para ETL, modelado, etc.
+
+  * Replicación de grafos completos, no de subgrafos (sharding).
