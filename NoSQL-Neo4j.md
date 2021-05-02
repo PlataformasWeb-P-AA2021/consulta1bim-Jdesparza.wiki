@@ -8,6 +8,10 @@
 
 Neo4j es una base de datos NoSQL orientada a grafos, es decir que almacena la información en estructuras tipo grafos formadas por nodos y aristas. Y debido a eso diferentes empresas internacionales utilizan Neo4j con diferentes objetivos, como **Ebay** que la usa para la logística de los servicios de entrega (planificación de itinerarios), o **IBM** que la utiliza para el análisis de impacto o recomendaciones en tiempo real en base a los datos.
 
+<p align="center"> 
+    <img src="img/Neo4j_1.png">
+</p>
+
 Además, cabe recalcar que existen tres versiones de Neo4J tales como:
 
 * **Community** (de uso libre)
