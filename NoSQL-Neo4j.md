@@ -232,3 +232,9 @@ Cypher también puede ser usado para definir índices con la cualidad de agiliza
   * Falta de herramientas para ETL, modelado, etc.
 
   * Replicación de grafos completos, no de subgrafos (sharding).
+
+## Conclusiones
+
+* El gestor NoSQL Neo4j al ser una base de datos orientada a grafos, nos da la facilidad de encontrar relaciones entre los datos y de la misma forma extraer su verdadero valor.
+
+* Aunque es un gestor de base de datos No SQL, nos da la facilidad de usar consultas y operaciones SQL para añadir mas propiedades a un nodo, y de la misma forma eliminarlos, lo cual vuelve mas flexible el trabajo dentro de la base de datos.
