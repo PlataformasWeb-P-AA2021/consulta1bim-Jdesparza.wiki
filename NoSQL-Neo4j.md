@@ -112,8 +112,26 @@ La operación CREATE también permite crear relaciones entre nodos, para lo cual
 
 ### Cypher: consultas con el operador MATCH
 
-El operador MATCH permite hacer consultas con condiciones sobre los datos de los nodos y sus relaciones. A continuación se muestra un ejemplo en donde se retornara los nodos etiquetados como "persona":
+* El operador MATCH permite hacer consultas con condiciones sobre los datos de los nodos y sus relaciones. A continuación se muestra un ejemplo en donde se retornara los nodos etiquetados como "persona" y no etiquetados:
 
 <p align="center"> 
     <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_7.png">
 </p>
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_8.png">
+</p>
+
+* Al igual que en el SELECT de SQL, la operación MATCH en Cypher permite indicar qué propiedades se quieren mostrar
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_9.png">
+</p>
+
+* De igual forma, la operación MATCH en Cypher tiene una cláusula WHERE para expresar condiciones.
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_10.png">
+</p>
+
+Por lo general cabe recalcar que se pueden realizar varias consultas de SQL en MATCH y de la misma forma se puede hacer uso de sus operadores tales como **OR**, **AND**, **XOR**, etc. 
