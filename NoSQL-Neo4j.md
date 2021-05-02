@@ -9,7 +9,7 @@
 Neo4j es una base de datos NoSQL orientada a grafos, es decir que almacena la información en estructuras tipo grafos formadas por nodos y aristas. Y debido a eso diferentes empresas internacionales utilizan Neo4j con diferentes objetivos, como **Ebay** que la usa para la logística de los servicios de entrega (planificación de itinerarios), o **IBM** que la utiliza para el análisis de impacto o recomendaciones en tiempo real en base a los datos.
 
 <p align="center"> 
-    <img src="img/Neo4j_1.png">
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_1.png">
 </p>
 
 Además, cabe recalcar que existen tres versiones de Neo4J tales como:
@@ -24,11 +24,23 @@ Actualmente existen dos arquitecturas diferentes e independientes, para desplega
 
 * **High Available Cluster**: Fue la primera arquitectura ofrecida por Neo4j, en donde un clúster está compuesto de una instancia principal (máster) y cero o más instancias secundarias (slave), en donde cada una de estas tienen una copia completa de la BD creada en Neo4j. Además de esto se comunican entre ellas para coordinarse y conocer su estado; aquí cabe recalcar que las secundarias comunican con la principal para actualizar sus datos. Sin embargo si la instancia principal deja de estar operativa el resto de instancias votan para determinar cuál va a ser, de entre ellas, la nueva instancia principal.
 
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_2.png">
+</p>
+
 * **Casual Cluster**: Fue introducida en la versión 3.1 de Neo4j, con la finalidad de dotar de una mayor escalabilidad a la BD y una mayor eficiencia de las operaciones de lectura mediante la deslocalización de los nodos, que pueden estar distribuidos en diferentes espacios geográficos y actualmente esta cuenta con dos componentes que son: **Core Servers** que se encarga de salvaguardar los datos, siguiendo el protocolo [Raft](https://raft.github.io/) y **Read replicas** que se encargan de escalar la carga de trabajo de las operaciones de lectura y cada determinado tiempo (milisegundos) lanzan una petición asíncrona a un Core Server para recibir una copia actual de los datos. Aquí cabe mencionar que cuando un cliente efectúa determinadas operaciones de escritura, al realizar una operación de lectura el mismo puede ver los datos que ha escrito, a través de un nuevo componente llamado Casual Consistency.
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_3.png">
+</p>
 
 ## Modelo de datos
 
 Como ya hemos dicho anteriormente Neo4j es una BD orientada a grafos, las cuales cabe mencionar que se componen de dos elementos que son los **nodos** que representan entidades con un concepto de identidad único y las **relaciones** que representan conexiones o interacciones entre los diferentes nodos, y por lo tanto los nodos como las relaciones pueden contener propiedades, pero solo los nodos pueden tener etiquetas (ninguna o varios) que se utilizan para agruparlos. A continuación se mostrara un ejemplo de BD en Neo4j:
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_4.png">
+</p>
 
 **Nota**: En el ejemplo anterior, podríamos definir dos etiquetas: una llamada “personas” (en naranja), que asignaríamos a Laro y Valvanuz, y otra llamada “libros” (en morado), que asignaríamos al nodo restante.
 
@@ -86,16 +98,22 @@ Dentro de Cypher, existen dos grupos diferentes de tipos de datos, los cuales so
 
 La operación CREATE permite crear nuevos nodos.
 
-imagen---------------------------
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_5.png">
+</p>
 
 ### Cypher: crear relaciones con CREATE y MATCH
 
 La operación CREATE también permite crear relaciones entre nodos, para lo cual las diferentes operaciones CREATE han de ejecutarse juntas para poder acceder a las variables temporales que apuntan a los diferentes nodos creados.
 
-imagen----------------------
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_6.png">
+</p>
 
 ### Cypher: consultas con el operador MATCH
 
 El operador MATCH permite hacer consultas con condiciones sobre los datos de los nodos y sus relaciones. A continuación se muestra un ejemplo en donde se retornara los nodos etiquetados como "persona":
 
-imagen-------------
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_7.png">
+</p>
