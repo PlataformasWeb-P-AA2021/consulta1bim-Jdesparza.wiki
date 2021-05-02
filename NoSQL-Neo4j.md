@@ -112,6 +112,7 @@ La operación CREATE también permite crear relaciones entre nodos, para lo cual
 
 ### Cypher: consultas con el operador MATCH
 
+
 * El operador MATCH permite hacer consultas con condiciones sobre los datos de los nodos y sus relaciones. A continuación se muestra un ejemplo en donde se retornara los nodos etiquetados como "persona" y no etiquetados:
 
 <p align="center"> 
@@ -134,4 +135,83 @@ La operación CREATE también permite crear relaciones entre nodos, para lo cual
     <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_10.png">
 </p>
 
-Por lo general cabe recalcar que se pueden realizar varias consultas de SQL en MATCH y de la misma forma se puede hacer uso de sus operadores tales como **OR**, **AND**, **XOR**, etc. 
+Por lo general cabe recalcar que se pueden realizar varias consultas y operaciones de SQL en MATCH y de la misma forma se puede hacer uso de sus operadores tales como **OR**, **AND**, **XOR**, **IN**, etc. 
+
+### Cypher: el operador SET
+
+El operador SET puede utilizarse para añadir nuevas propiedades a un nodo, aunque también se puede usar para eliminar propiedades.
+
+* Forma de añadir una nueva propiedad:
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_11.png">
+</p>
+
+* Forma de eliminar una propiedad:
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_12.png">
+</p>
+
+### Cypher: el operador REMOVE
+
+El operador REMOVE puede usarse para eliminar propiedades, aunque también permite eliminar etiquetas de un nodo.
+
+* Forma de eliminar una propiedad:
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_13.png">
+</p>
+
+* Forma de eliminar una etiqueta:
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_14.png">
+</p>
+
+### Cypher: el operador DELETE
+
+El operador DELETE puede usarse para eliminar nodos, sin embargo hay que tener en cuenta que para eliminar un nodo primero se debe eliminar sus relaciones, para lo cual es preferible usar el **DETACH** junto al DELETE, para así de esta forma eliminar las dos cosas a la vez.
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_15.png">
+</p>
+
+### Cypher: constraints
+
+También Cypher tiene la cualidad de permitirte definir constraints:
+
+* **De unicidad**: Los valores de una propiedad o de un conjunto de ellas no pueden repetirse en nodos que compartan una etiqueta.
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_16.png">
+</p>
+
+* **De existencia**: Obliga a que la propiedad exista en todos los nodos con la misma etiqueta.
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_17.png">
+</p>
+
+* **De clave** (Node Key): Obliga a que una propiedad o un conjunto de estas existan y sean únicas.
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_18.png">
+</p>
+
+### Cypher: índices
+
+Cypher también puede ser usado para definir índices con la cualidad de agilizar consultas:
+
+* ** Simples**: Sólo una propiedad es parte del índice. 
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_19.png">
+</p>
+
+* **Compuestos**: Varias propiedades forman parte del índice.
+
+<p align="center"> 
+    <img src="https://github.com/PlataformasWeb-P-AA2021/consulta1bim-Jdesparza/blob/main/img/Neo4j_20.png">
+</p>
+
