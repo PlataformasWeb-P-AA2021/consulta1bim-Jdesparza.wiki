@@ -20,4 +20,78 @@ Actualmente existen dos arquitecturas diferentes e independientes, para desplega
 
 * **High Available Cluster**: Fue la primera arquitectura ofrecida por Neo4j, en donde un clúster está compuesto de una instancia principal (máster) y cero o más instancias secundarias (slave), en donde cada una de estas tienen una copia completa de la BD creada en Neo4j. Además de esto se comunican entre ellas para coordinarse y conocer su estado; aquí cabe recalcar que las secundarias comunican con la principal para actualizar sus datos. Sin embargo si la instancia principal deja de estar operativa el resto de instancias votan para determinar cuál va a ser, de entre ellas, la nueva instancia principal.
 
-* **Casual Cluster**: Fue introducida en la versión 3.1 de Neo4j, con la finalidad de dotar de una mayor escalabilidad a la BD y una mayor eficiencia de las operaciones de lectura mediante la deslocalización de los nodos, que pueden estar distribuidos en diferentes espacios geográficos y actualmente esta cuenta con dos componentes que son: **Core Servers** que se encarga de salvaguardar los datos, siguiendo el protocolo [Raft](https://raft.github.io/) y **Read replicas** que se encargan de escalar la carga de trabajo de las operaciones de lectura y cada determinado tiempo (milisegundos) lanzan una petición asíncrona a un Core Server para recibir una copia actual de los datos.
+* **Casual Cluster**: Fue introducida en la versión 3.1 de Neo4j, con la finalidad de dotar de una mayor escalabilidad a la BD y una mayor eficiencia de las operaciones de lectura mediante la deslocalización de los nodos, que pueden estar distribuidos en diferentes espacios geográficos y actualmente esta cuenta con dos componentes que son: **Core Servers** que se encarga de salvaguardar los datos, siguiendo el protocolo [Raft](https://raft.github.io/) y **Read replicas** que se encargan de escalar la carga de trabajo de las operaciones de lectura y cada determinado tiempo (milisegundos) lanzan una petición asíncrona a un Core Server para recibir una copia actual de los datos. Aquí cabe mencionar que cuando un cliente efectúa determinadas operaciones de escritura, al realizar una operación de lectura el mismo puede ver los datos que ha escrito, a través de un nuevo componente llamado Casual Consistency.
+
+## Modelo de datos
+
+Como ya hemos dicho anteriormente Neo4j es una BD orientada a grafos, las cuales cabe mencionar que se componen de dos elementos que son los **nodos** que representan entidades con un concepto de identidad único y las **relaciones** que representan conexiones o interacciones entre los diferentes nodos, y por lo tanto los nodos como las relaciones pueden contener propiedades, pero solo los nodos pueden tener etiquetas (ninguna o varios) que se utilizan para agruparlos. A continuación se mostrara un ejemplo de BD en Neo4j:
+
+**Nota**: En el ejemplo anterior, podríamos definir dos etiquetas: una llamada “personas” (en naranja), que asignaríamos a Laro y Valvanuz, y otra llamada “libros” (en morado), que asignaríamos al nodo restante.
+
+## Criterios de diseño
+
+El proceso de modelado consiste en crear una estructura gráfica que exprese las preguntas que queremos hacer de nuestro dominio, por ello se debe:
+
+1. Identificar las preguntas del dominio.
+
+2. Identificar las entidades y las relaciones que aparecen en estas preguntas.
+
+3. Traducirlas en expresiones **Cypher**.
+
+y en general se debe tener en cuenta que:
+
+* Los nombres comunes se convierten en etiquetas: "usuario" y “libro”.
+
+* Los verbos se convierten en nombres de relación: “leído“, que pueden contener propiedades que indiquen la intensidad de la relación.
+
+* Un nombre propio (nombre de una persona) que se refiere a una instancia (nodo) y sus características se definirán como propiedades.
+
+* Los nombres comunes que se pueden generalizar (personas incluye usuarios, administradores y supervisores) se les asignará una etiqueta.
+
+## Cypher - Lenguaje de consulta y manipulación de datos
+
+Cypher es un lenguaje desarrollado por Neo4j para la creación de BD así como para realizar operaciones de inserción, modificado, borrado y consulta de los datos. Además de lo anterior mencionado, cabe recalcar que Cypher es una lenguaje declarativo inspirado en SQL y orientado a la descripción de patrones en grafos.
+
+### Tipos de datos
+
+Dentro de Cypher, existen dos grupos diferentes de tipos de datos, los cuales son:
+
+* Básicos: 
+
+  * Booleano: puede tomar como valores verdadero o falso.
+
+  * Integer: entero de 64 bits (equivalente al tipo long en Java).
+
+  * Float: coma flotante de 64 bits (equivalente al tipo double en Java).
+
+  * String: valor de tipo texto.
+
+  * List: lista de elementos ordenados (equivalente al tipo list en Java).
+
+  * Map: mapa de pares clave/valor (equivalente al tipo map en Java).
+
+* De estructura:
+
+  * Node: almacena un nodo del grafo con sus propiedades.
+
+  * Relationship: almacena una relación del grafo con sus propiedades.
+
+  * Path: almacena una ruta en el grafo.
+
+### Cypher: crear un nodo con CREATE
+
+La operación CREATE permite crear nuevos nodos.
+
+imagen---------------------------
+
+### Cypher: crear relaciones con CREATE y MATCH
+
+La operación CREATE también permite crear relaciones entre nodos, para lo cual las diferentes operaciones CREATE han de ejecutarse juntas para poder acceder a las variables temporales que apuntan a los diferentes nodos creados.
+
+imagen----------------------
+
+### Cypher: consultas con el operador MATCH
+
+El operador MATCH permite hacer consultas con condiciones sobre los datos de los nodos y sus relaciones. A continuación se muestra un ejemplo en donde se retornara los nodos etiquetados como "persona":
+
+imagen-------------
